@@ -16,10 +16,9 @@ app.use(cors());
 app.use(express.json());
 // Conexão com o Banco de Dados PostgreSQL
 const pool = new Pool({
-connectionString: process.env.DATABASE_URL,
-ssl: { rejectUnauthorized: false } // Necessário para conexões
-seguras em nuvem
-});
+    connectionString: process.env.DATABASE_URL,
+    ssl: { rejectUnauthorized: false } // Necessário para conexões seguras em nuvem
+  });
 // --- ROTA DE API (REST) ---
 // Listar todos os alertas salvos no banco
 app.get('/alertas', async (req, res) => {
